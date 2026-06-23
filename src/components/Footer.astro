@@ -1,0 +1,261 @@
+---
+const solutions = [
+	'Corporate Solutions',
+	'Fund Solutions',
+	'Private Client Solutions',
+];
+
+const services = [
+	'Establishment',
+	'Statutory Compliance',
+	'Regulatory Compliance',
+	'Legal',
+	'Tax',
+	'People & HR',
+	'Wealth',
+	'Financial Records',
+	'Global Payroll',
+	'Administration',
+];
+
+const aboutUs = [
+	'About Vistra',
+	'News & Insights',
+	'Content Hub',
+	'Our locations',
+	'Meet our people',
+	'Client Portals',
+	'Careers',
+];
+
+const vistraWebsites = [
+	'Vistra ITCL',
+	'Covenant Trustee Services',
+	'Guardian Trust',
+	'Orisoft',
+	'RICHFUL',
+	'Tricor Taxand',
+	'Tricor Trust',
+	'TSS (Tricor Staffing Solutions)',
+];
+
+const socialLinks = [
+	{ name: 'X', href: '#' },
+	{ name: 'LinkedIn', href: '#' },
+	{ name: 'YouTube', href: '#' },
+	{ name: 'WeChat', href: '#' },
+];
+---
+
+<footer class="footer">
+	<div class="container">
+		<div class="footer-top">
+			<div class="footer-brand">
+				<a href="/" class="footer-logo">VISTRA</a>
+				<p class="footer-tagline">Got a question?<br />Get in touch</p>
+				<a href="#" class="footer-contact-link">Make an enquiry →</a>
+				<div class="social-links">
+					{socialLinks.map((link) => (
+						<a href={link.href} class="social-link" aria-label={link.name}>
+							<span>{link.name[0]}</span>
+						</a>
+					))}
+				</div>
+			</div>
+
+			<div class="footer-nav">
+				<div class="footer-column">
+					<h4 class="footer-column-title">Our Solutions</h4>
+					<ul class="footer-links">
+						{solutions.map((link) => (
+							<li><a href="#">{link}</a></li>
+						))}
+					</ul>
+				</div>
+
+				<div class="footer-column">
+					<h4 class="footer-column-title">Our Services</h4>
+					<ul class="footer-links">
+						{services.map((link) => (
+							<li><a href="#">{link}</a></li>
+						))}
+					</ul>
+				</div>
+
+				<div class="footer-column">
+					<h4 class="footer-column-title">About Us</h4>
+					<ul class="footer-links">
+						{aboutUs.map((link) => (
+							<li><a href="#">{link}</a></li>
+						))}
+					</ul>
+				</div>
+
+				<div class="footer-column">
+					<h4 class="footer-column-title">Vistra websites</h4>
+					<ul class="footer-links">
+						{vistraWebsites.map((link) => (
+							<li><a href="#">{link}</a></li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<p class="copyright">©2026 Vistra</p>
+			<div class="legal-links">
+				<a href="#">Legal notice</a>
+				<a href="#">Regulatory notice</a>
+				<a href="#">Security</a>
+				<a href="#">Privacy notice</a>
+				<a href="#">Subscribe</a>
+				<a href="#">Unsubscribe</a>
+			</div>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		background: var(--color-background-soft);
+		padding: var(--section-padding) 0 32px;
+	}
+
+	.footer-top {
+		display: grid;
+		grid-template-columns: 320px 1fr;
+		gap: 80px;
+		padding-bottom: 64px;
+		border-bottom: 1px solid #E5E7EB;
+	}
+
+	.footer-logo {
+		font-family: var(--font-body);
+		font-size: 32px;
+		font-weight: 700;
+		color: var(--color-primary);
+		letter-spacing: -0.5px;
+	}
+
+	.footer-tagline {
+		margin-top: 24px;
+		font-size: 20px;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.footer-contact-link {
+		display: inline-block;
+		margin-top: 16px;
+		font-size: 16px;
+		font-weight: 600;
+		color: var(--color-primary);
+	}
+
+	.social-links {
+		display: flex;
+		gap: 14px;
+		margin-top: 28px;
+	}
+
+	.social-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 42px;
+		height: 42px;
+		background: var(--color-primary);
+		color: white;
+		border-radius: 50%;
+		font-size: 16px;
+		font-weight: 600;
+		transition: background 0.2s ease;
+	}
+
+	.social-link:hover {
+		background: var(--color-primary-dark);
+	}
+
+	.footer-nav {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 40px;
+	}
+
+	.footer-column-title {
+		font-size: 16px;
+		font-weight: 600;
+		color: var(--color-text);
+		margin-bottom: 20px;
+	}
+
+	.footer-links {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.footer-links a {
+		font-size: 15px;
+		color: var(--color-text-light);
+		transition: color 0.2s ease;
+	}
+
+	.footer-links a:hover {
+		color: var(--color-primary);
+	}
+
+	.footer-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: 32px;
+		flex-wrap: wrap;
+		gap: 20px;
+	}
+
+	.copyright {
+		font-size: 15px;
+		color: var(--color-text-light);
+	}
+
+	.legal-links {
+		display: flex;
+		gap: 28px;
+		flex-wrap: wrap;
+	}
+
+	.legal-links a {
+		font-size: 15px;
+		color: var(--color-text-light);
+		transition: color 0.2s ease;
+	}
+
+	.legal-links a:hover {
+		color: var(--color-primary);
+	}
+
+	@media (max-width: 1024px) {
+		.footer-top {
+			grid-template-columns: 1fr;
+			gap: 56px;
+		}
+
+		.footer-nav {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 640px) {
+		.footer-nav {
+			grid-template-columns: 1fr;
+		}
+
+		.footer-bottom {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>

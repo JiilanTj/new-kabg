@@ -1,0 +1,242 @@
+---
+const navItems = [
+	{ label: 'Solutions', href: '#', hasDropdown: true },
+	{ label: 'Our Locations', href: '#', hasDropdown: true },
+	{ label: 'About Us', href: '#', hasDropdown: true },
+	{ label: 'News & Insights', href: '#' },
+	{ label: 'Client portals', href: '#' },
+	{ label: 'Careers', href: '#' },
+];
+---
+
+<header class="navbar">
+	<div class="container navbar-container">
+		<a href="/" class="logo">
+			<img src="/vistra-logo.svg" alt="Vistra" class="logo-img" />
+		</a>
+
+		<nav class="nav-desktop">
+			<ul class="nav-list">
+				{navItems.map((item) => (
+					<li class="nav-item">
+						<a href={item.href} class="nav-link">
+							{item.label}
+							{item.hasDropdown && (
+								<svg class="dropdown-icon" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+								</svg>
+							)}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
+
+		<div class="nav-actions">
+			<button class="lang-switcher">
+				EN
+				<svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+				</svg>
+			</button>
+			<button class="search-btn" aria-label="Search">
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+					<path d="M20 20L16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				</svg>
+			</button>
+			<a href="#" class="contact-btn">Contact us</a>
+			<button class="mobile-menu-btn" aria-label="Menu" id="mobileMenuBtn">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M3 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+					<path d="M3 6H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+					<path d="M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div class="mobile-menu" id="mobileMenu">
+		<ul class="mobile-nav-list">
+			{navItems.map((item) => (
+				<li class="mobile-nav-item">
+					<a href={item.href} class="mobile-nav-link">{item.label}</a>
+				</li>
+			))}
+		</ul>
+		<a href="#" class="mobile-contact-btn">Contact us</a>
+	</div>
+</header>
+
+<script>
+	const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+	const mobileMenu = document.getElementById('mobileMenu');
+
+	if (mobileMenuBtn && mobileMenu) {
+		mobileMenuBtn.addEventListener('click', () => {
+			mobileMenu.classList.toggle('is-open');
+		});
+	}
+</script>
+
+<style>
+	.navbar {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		background: var(--color-background);
+		padding: 20px 0;
+	}
+
+	.navbar-container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 32px;
+	}
+
+	.logo {
+		flex-shrink: 0;
+	}
+
+	.logo-img {
+		height: 28px;
+		width: auto;
+		display: block;
+	}
+
+	.nav-desktop {
+		flex: 1;
+	}
+
+	.nav-list {
+		display: flex;
+		align-items: center;
+		gap: 36px;
+		list-style: none;
+	}
+
+	.nav-link {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--color-text);
+		transition: color 0.2s ease;
+	}
+
+	.nav-link:hover {
+		color: var(--color-primary);
+	}
+
+	.dropdown-icon {
+		margin-top: 1px;
+	}
+
+	.nav-actions {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.lang-switcher {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.search-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		color: var(--color-text);
+	}
+
+	.contact-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 12px 24px;
+		background: var(--color-primary-dark);
+		color: white;
+		font-size: 16px;
+		font-weight: 500;
+		border-radius: var(--radius-small);
+		transition: background 0.2s ease;
+	}
+
+	.contact-btn:hover {
+		background: #00044d;
+	}
+
+	.mobile-menu-btn {
+		display: none;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		color: var(--color-text);
+	}
+
+	.mobile-menu {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		background: var(--color-background);
+		padding: 16px 24px;
+		border-top: 1px solid #E5E7EB;
+		box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+	}
+
+	.mobile-menu.is-open {
+		display: block;
+	}
+
+	.mobile-nav-list {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin-bottom: 16px;
+	}
+
+	.mobile-nav-link {
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	.mobile-contact-btn {
+		display: block;
+		width: 100%;
+		padding: 12px;
+		background: var(--color-primary);
+		color: white;
+		text-align: center;
+		font-size: 14px;
+		font-weight: 500;
+		border-radius: var(--radius-small);
+	}
+
+	@media (max-width: 900px) {
+		.nav-desktop {
+			display: none;
+		}
+
+		.contact-btn {
+			display: none;
+		}
+
+		.mobile-menu-btn {
+			display: flex;
+		}
+	}
+</style>
