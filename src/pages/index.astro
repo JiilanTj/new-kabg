@@ -5,19 +5,46 @@ import Footer from '../components/Footer.astro';
 
 const insights = [
 	{
-		tag: 'Press Release',
+		tag: 'Featured',
 		title: 'Vistra Friction Index: How red tape can drive competitive advantage',
 		color: 'blue',
+		size: 'lg',
 	},
 	{
 		tag: 'Press Release',
-		title: 'Vistra earns recognition in prestigious ITR World Tax 2026 Rankings across five key jurisdictions',
+		title: 'Vistra earns recognition in ITR World Tax 2026 Rankings',
 		color: 'gray',
+		size: 'sm',
 	},
 	{
 		tag: 'Insight',
 		title: '12 questions to ask when hiring a global payroll provider',
 		color: 'light-blue',
+		size: 'sm',
+	},
+	{
+		tag: 'Report',
+		title: 'Navigating cross-border compliance in an era of constant change',
+		color: 'navy',
+		size: 'wide',
+	},
+	{
+		tag: 'Webinar',
+		title: 'Building resilient global entity structures for 2026 and beyond',
+		color: 'orange',
+		size: 'wide',
+	},
+	{
+		tag: 'Guide',
+		title: 'A practical playbook for scaling into 50+ markets',
+		color: 'light-blue',
+		size: 'sm',
+	},
+	{
+		tag: 'Article',
+		title: 'Why local expertise still wins in a globalised economy',
+		color: 'gray',
+		size: 'sm',
 	},
 ];
 
@@ -56,16 +83,25 @@ const clientStories = [
 			<div class="container">
 				<div class="hero-card">
 					<div class="hero-content">
-						<h1 class="hero-title">
-							The right expertise,<br />
-							in the right place.
+						<h1 class="hero-title hero-title--reveal">
+							<span class="hero-word-line">
+								<span class="hero-word" style="--i: 0">The</span>
+								<span class="hero-word" style="--i: 1">right</span>
+								<span class="hero-word" style="--i: 2">expertise,</span>
+							</span>
+							<span class="hero-word-line">
+								<span class="hero-word" style="--i: 3">in</span>
+								<span class="hero-word" style="--i: 4">the</span>
+								<span class="hero-word" style="--i: 5">right</span>
+								<span class="hero-word" style="--i: 6">place.</span>
+							</span>
 						</h1>
 					</div>
 					<div class="hero-subcontent">
-						<p class="hero-description">
+						<p class="hero-description hero-anim hero-anim--2">
 							Local knowledge with global standards. One partner supporting corporates, funds, and private wealth.
 						</p>
-						<a href="#" class="hero-link">
+						<a href="#" class="hero-link hero-anim hero-anim--3">
 							See what we do →
 						</a>
 					</div>
@@ -77,27 +113,37 @@ const clientStories = [
 		<section class="solutions-section">
 			<div class="container">
 				<div class="solutions-header">
-					<h2 class="solutions-title">Operate without friction wherever business takes you.</h2>
+					<h2 class="solutions-title reveal-words">
+						<span class="hero-word-line">
+							<span class="hero-word" style="--i: 0">Operate</span>
+							<span class="hero-word" style="--i: 1">without</span>
+							<span class="hero-word" style="--i: 2">friction</span>
+							<span class="hero-word" style="--i: 3">wherever</span>
+							<span class="hero-word" style="--i: 4">business</span>
+							<span class="hero-word" style="--i: 5">takes</span>
+							<span class="hero-word" style="--i: 6">you.</span>
+						</span>
+					</h2>
 					<p class="solutions-description">
 						We provide expert support across corporate services, funds, and private clients, helping you grow, stay compliant, and operate smoothly worldwide.
 					</p>
 				</div>
 				<div class="solutions-grid">
-					<article class="solution-card">
+					<article class="solution-card reveal">
 						<h3 class="solution-card-title">Corporate Solutions</h3>
 						<p class="solution-card-text">
 							We partner with companies from incorporation through to exit, removing the friction that comes from the complexity of global business.
 						</p>
 						<a href="#" class="solution-card-link">Learn more →</a>
 					</article>
-					<article class="solution-card">
+					<article class="solution-card reveal">
 						<h3 class="solution-card-title">Fund Solutions</h3>
 						<p class="solution-card-text">
 							Fund services that go above and beyond. Remove friction from your global investment operations.
 						</p>
 						<a href="#" class="solution-card-link">Learn more →</a>
 					</article>
-					<article class="solution-card">
+					<article class="solution-card reveal">
 						<h3 class="solution-card-title">Private Client Solutions</h3>
 						<p class="solution-card-text">
 							Transition wealth compliantly across jurisdictions with tailored solutions for family offices and individuals.
@@ -116,8 +162,11 @@ const clientStories = [
 					by real-world complexity
 				</h2>
 				<div class="insights-grid">
-					{insights.map((item) => (
-						<article class={`insight-card insight-card--${item.color}`}>
+					{insights.map((item, i) => (
+						<article
+							class={`insight-card bento-reveal insight-card--${item.color} insight-card--${item.size}`}
+							style={`--i: ${i}`}
+						>
 							<span class="insight-tag">{item.tag}</span>
 							<h3 class="insight-title">{item.title}</h3>
 							<button class="insight-arrow" aria-label="Read more">
@@ -137,7 +186,7 @@ const clientStories = [
 			<div class="container">
 				<div class="stats-grid">
 					{stats.map((stat) => (
-						<div class={`stat-card stat-card--${stat.color}`}>
+						<div class={`stat-card reveal stat-card--${stat.color}`}>
 							<div class="stat-value">
 								{stat.value}<span class="stat-suffix">{stat.suffix}</span>
 							</div>
@@ -159,7 +208,7 @@ const clientStories = [
 				</div>
 				<div class="client-stories-grid">
 					{clientStories.map((story) => (
-						<article class="client-story-card">
+						<article class="client-story-card reveal">
 							<div class="client-story-image" style={`background-image: url('${story.image}')`}>
 								<div class="client-story-overlay">
 									<div class="client-story-content">
@@ -178,7 +227,7 @@ const clientStories = [
 		<!-- CTA Section -->
 		<section class="cta-section">
 			<div class="container">
-				<div class="cta-card">
+				<div class="cta-card reveal">
 					<div class="cta-image" role="img" aria-label="Vistra expert"></div>
 					<div class="cta-content">
 						<h2 class="cta-title">
@@ -198,7 +247,135 @@ const clientStories = [
 	<Footer />
 </Layout>
 
+<script>
+	const revealEls = document.querySelectorAll('.reveal, .reveal-words, .bento-reveal');
+
+	const revealObserver = new IntersectionObserver((entries) => {
+		for (const entry of entries) {
+			if (entry.isIntersecting) {
+				entry.target.classList.add('is-visible');
+				revealObserver.unobserve(entry.target);
+			}
+		}
+	}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+	revealEls.forEach((el) => revealObserver.observe(el));
+</script>
+
 <style>
+	/* Hero title — per-word reveal */
+	.hero-word-line {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.25em;
+	}
+
+	.hero-word {
+		display: inline-block;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-title--reveal .hero-word {
+			opacity: 0;
+			transform: translateY(0.5em);
+			filter: blur(8px);
+			animation: hero-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+			animation-delay: calc(var(--i) * 0.09s + 0.1s);
+		}
+	}
+
+	@keyframes hero-word-in {
+		to {
+			opacity: 1;
+			transform: translateY(0);
+			filter: blur(0);
+		}
+	}
+
+	/* Scroll-triggered per-word reveal (e.g. solutions title) */
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal-words .hero-word {
+			opacity: 0;
+			transform: translateY(0.5em);
+			filter: blur(8px);
+			transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+				transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+				filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+			transition-delay: calc(var(--i) * 0.05s);
+		}
+
+		.reveal-words.is-visible .hero-word {
+			opacity: 1;
+			transform: none;
+			filter: blur(0);
+		}
+	}
+
+	/* Immersive bento reveal (insights) */
+	@media (prefers-reduced-motion: no-preference) {
+		.bento-reveal {
+			opacity: 0;
+			transform: translateY(48px) scale(0.92);
+			filter: blur(8px);
+			transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+				transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+				filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+			transition-delay: calc(var(--i) * 0.09s);
+		}
+
+		.bento-reveal.is-visible {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+			filter: blur(0);
+		}
+	}
+
+	/* Hero entrance animation (description + link) */
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-anim {
+			opacity: 0;
+			animation: hero-fade-up 0.7s ease forwards;
+		}
+
+		.hero-anim--2 { animation-delay: 0.55s; }
+		.hero-anim--3 { animation-delay: 0.7s; }
+	}
+
+	@keyframes hero-fade-up {
+		from {
+			opacity: 0;
+			transform: translateY(24px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	/* Scroll-reveal */
+	@media (prefers-reduced-motion: no-preference) {
+		.reveal {
+			opacity: 0;
+			transform: translateY(28px);
+			transition: opacity 0.6s ease, transform 0.6s ease;
+		}
+
+		.reveal.is-visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		.solutions-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+		.solutions-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+
+		.stats-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+		.stats-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+		.stats-grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+
+		.client-stories-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+		.client-stories-grid .reveal:nth-child(3) { transition-delay: 0.2s; }
+	}
+
 	/* Hero Section */
 	.hero-section {
 		padding: 0 0 var(--section-padding);
@@ -259,7 +436,7 @@ const clientStories = [
 		font-weight: 500;
 		line-height: 1.15;
 		letter-spacing: -1px;
-		color: var(--color-text);
+		color: var(--color-primary);
 		margin-bottom: 20px;
 	}
 
@@ -338,22 +515,95 @@ const clientStories = [
 
 	.insights-grid {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 32px;
+		grid-template-columns: repeat(4, 1fr);
+		grid-auto-rows: 232px;
+		grid-auto-flow: row dense;
+		gap: 24px;
 	}
 
 	.insight-card {
 		position: relative;
-		padding: 40px;
+		padding: 36px;
 		border-radius: var(--radius-medium);
-		min-height: 280px;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
+		overflow: hidden;
+		transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* Bento sizing */
+	.insight-card--lg {
+		grid-column: span 2;
+		grid-row: span 2;
+		padding: 44px;
+	}
+
+	.insight-card--wide {
+		grid-column: span 2;
+	}
+
+	.insight-card--tall {
+		grid-row: span 2;
+	}
+
+	/* Hover sheen sweep */
+	.insight-card::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: -120%;
+		width: 80%;
+		height: 100%;
+		background: linear-gradient(
+			100deg,
+			transparent 0%,
+			rgba(255, 255, 255, 0.18) 50%,
+			transparent 100%
+		);
+		transform: skewX(-18deg);
+		transition: left 0.7s ease;
+		pointer-events: none;
+	}
+
+	.insight-card:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 18px 40px rgba(0, 8, 194, 0.18);
+	}
+
+	.insight-card:hover::after {
+		left: 140%;
+	}
+
+	.insight-card:hover .insight-arrow {
+		transform: translate(2px, -2px);
 	}
 
 	.insight-card--blue {
-		background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+		background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, #2a5cff 100%);
+		background-size: 180% 180%;
+		color: white;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.insight-card--blue {
+			animation: bento-gradient-shift 9s ease-in-out infinite;
+		}
+	}
+
+	@keyframes bento-gradient-shift {
+		0%, 100% { background-position: 0% 50%; }
+		50% { background-position: 100% 50%; }
+	}
+
+	.insight-card--navy {
+		background: var(--color-primary-dark);
+		color: white;
+	}
+
+	.insight-card--orange {
+		background: linear-gradient(135deg, var(--color-accent-orange) 0%, #ff7a3d 100%);
 		color: white;
 	}
 
@@ -367,11 +617,9 @@ const clientStories = [
 		color: var(--color-text);
 	}
 
-	.insight-card:nth-child(3) {
-		grid-column: span 1;
-	}
-
 	.insight-tag {
+		position: relative;
+		z-index: 1;
 		display: inline-block;
 		padding: 8px 14px;
 		background: rgba(255, 255, 255, 0.2);
@@ -387,20 +635,34 @@ const clientStories = [
 	}
 
 	.insight-title {
-		font-size: 24px;
+		position: relative;
+		z-index: 1;
+		font-size: 18px;
 		font-weight: 500;
 		line-height: 1.3;
 		margin-top: auto;
-		padding-top: 48px;
-		padding-right: 64px;
+		padding-top: 20px;
+		padding-right: 56px;
+	}
+
+	.insight-card--lg .insight-title {
+		font-size: 30px;
+		padding-top: 32px;
+		padding-right: 80px;
+	}
+
+	.insight-card--wide .insight-title {
+		font-size: 21px;
+		padding-right: 72px;
 	}
 
 	.insight-arrow {
 		position: absolute;
-		bottom: 32px;
-		right: 32px;
-		width: 52px;
-		height: 52px;
+		z-index: 2;
+		bottom: 28px;
+		right: 28px;
+		width: 48px;
+		height: 48px;
 		background: white;
 		border-radius: 50%;
 		display: flex;
@@ -409,6 +671,14 @@ const clientStories = [
 		color: var(--color-primary);
 		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 		flex-shrink: 0;
+		transition: transform 0.2s ease;
+	}
+
+	.insight-card--lg .insight-arrow {
+		width: 56px;
+		height: 56px;
+		bottom: 36px;
+		right: 36px;
 	}
 
 	.insight-arrow svg {
@@ -433,6 +703,11 @@ const clientStories = [
 		padding: 40px;
 		border-radius: var(--radius-medium);
 		color: var(--color-text);
+		transition: transform 0.2s ease;
+	}
+
+	.stat-card:hover {
+		transform: translateY(-4px);
 	}
 
 	.stat-card--light-blue {
@@ -510,6 +785,11 @@ const clientStories = [
 		background-size: cover;
 		background-position: center;
 		position: relative;
+		transition: transform 0.4s ease;
+	}
+
+	.client-story-card:hover .client-story-image {
+		transform: scale(1.03);
 	}
 
 	.client-story-overlay {
@@ -649,13 +929,24 @@ const clientStories = [
 		.cta-content {
 			padding: 56px 40px;
 		}
+
+		/* Bento → 2 columns */
+		.insights-grid {
+			grid-template-columns: repeat(2, 1fr);
+			grid-auto-rows: 210px;
+		}
+
+		.insight-card--lg {
+			grid-column: span 2;
+			grid-row: span 1;
+		}
+
+		.insight-card--wide {
+			grid-column: span 2;
+		}
 	}
 
 	@media (max-width: 768px) {
-		.insights-grid {
-			grid-template-columns: 1fr;
-		}
-
 		.stats-grid {
 			grid-template-columns: 1fr;
 		}
@@ -666,6 +957,69 @@ const clientStories = [
 
 		.cta-content {
 			padding: 40px 24px;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.insights-grid {
+			grid-template-columns: 1fr;
+			grid-auto-rows: auto;
+		}
+
+		.insight-card,
+		.insight-card--lg,
+		.insight-card--wide,
+		.insight-card--tall {
+			grid-column: span 1;
+			grid-row: span 1;
+			min-height: 200px;
+		}
+
+		.insight-card--lg {
+			min-height: 240px;
+		}
+
+		.insight-card--lg .insight-title {
+			font-size: 24px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.hero-title {
+			letter-spacing: -1px;
+		}
+
+		.hero-card {
+			padding: 36px 20px;
+		}
+
+		.solution-card,
+		.insight-card,
+		.stat-card {
+			padding: 28px;
+		}
+
+		.insight-title {
+			padding-right: 56px;
+		}
+
+		.insight-arrow {
+			width: 44px;
+			height: 44px;
+			bottom: 24px;
+			right: 24px;
+		}
+
+		.client-stories-section {
+			margin: 0 16px var(--section-padding);
+		}
+
+		.cta-image {
+			min-height: 240px;
+		}
+
+		.cta-content {
+			padding: 32px 20px;
 		}
 	}
 </style>
